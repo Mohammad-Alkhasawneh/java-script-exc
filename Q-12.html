@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Perfect Number Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff0f5;
+      text-align: center;
+      padding: 40px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px;
+      width: 200px;
+      border-radius: 6px;
+      border: 1px solid #d46a6a;
+    }
+    #result {
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #a94442;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Perfect Number Checker</h2>
+  <input type="number" id="numInput" placeholder="Enter a positive integer" min="1" />
+  <br />
+  <button onclick="checkPerfect()">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+    function checkPerfect() {
+      const n = parseInt(document.getElementById('numInput').value);
+      const resultDiv = document.getElementById('result');
+
+      if (isNaN(n) || n < 1) {
+        resultDiv.textContent = "Please enter a positive integer.";
+        return;
+      }
+
+      let sum = 0;
+      for (let i = 1; i <= n / 2; i++) {
+        if (n % i === 0) {
+          sum += i;
+        }
+      }
+
+      if (sum === n) {
+        resultDiv.textContent = `${n} is a Perfect Number ✅`;
+      } else {
+        resultDiv.textContent = `${n} is NOT a Perfect Number ❌`;
+      }
+    }
+  </script>
+
+</body>
+</html>

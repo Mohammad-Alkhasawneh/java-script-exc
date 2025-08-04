@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reverse String</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f9f9f9;
+      padding: 50px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 12px;
+      width: 250px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    #result {
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 20px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Reverse String Puzzle</h2>
+  <input type="text" id="textInput" placeholder="Enter a word or phrase" />
+  <br />
+  <button onclick="reverseString()">Reverse</button>
+
+  <div id="result"></div>
+
+  <script>
+    function reverseString() {
+      const input = document.getElementById("textInput").value;
+      if (!input) {
+        document.getElementById("result").textContent = "Please enter some text.";
+        return;
+      }
+      const reversed = input.split("").reverse().join("");
+      document.getElementById("result").textContent = `Reversed: ${reversed}`;
+    }
+  </script>
+
+</body>
+</html>

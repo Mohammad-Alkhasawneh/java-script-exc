@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Array Length</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef0ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+      background-color: #6c5ce7;
+      color: white;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 20px;
+      color: #2d3436;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Inventory Count</h2>
+  <button onclick="countProducts()">Count Products</button>
+  <div id="result"></div>
+</div>
+
+<script>
+  const products = [1001, 1002, 1003, 1004, 1005, 1006]; 
+
+  function countProducts() {
+    const count = products.length;
+    document.getElementById('result').textContent = `Total Products: ${count}`;
+  }
+</script>
+
+</body>
+</html>

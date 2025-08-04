@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Random Dice Roll</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff9e6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      background-color: #ff8c00;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(255, 140, 0, 0.4);
+      transition: background-color 0.3s ease;
+      margin-bottom: 20px;
+    }
+    button:hover {
+      background-color: #e67600;
+    }
+    #result {
+      font-size: 48px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+<button onclick="rollDice()">Roll Dice 🎲</button>
+<div id="result">-</div>
+
+<script>
+  function rollDice(min = 1, max = 6) {
+    const randomNum = Math.floor(Math.random() * (max - min + 1)) + min;
+    document.getElementById('result').textContent = randomNum;
+  }
+</script>
+
+</body>
+</html>

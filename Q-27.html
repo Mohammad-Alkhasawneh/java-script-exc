@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Check if String Contains Substring</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #ffe6e6;
+    border-radius: 10px;
+  }
+  h2 {
+    text-align: center;
+    color: #b30000;
+  }
+  textarea, input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #cc0000;
+    margin-bottom: 15px;
+  }
+  button {
+    width: 100%;
+    padding: 12px;
+    background-color: #b30000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #800000;
+  }
+  #result {
+    margin-top: 20px;
+    font-size: 18px;
+    text-align: center;
+    font-weight: bold;
+    color: #b30000;
+  }
+</style>
+</head>
+<body>
+
+<h2>Check if String Contains Substring</h2>
+<textarea id="mainText" rows="4" placeholder="Enter the user post here..."></textarea>
+<input type="text" id="searchTerm" placeholder="Enter word or phrase to check" />
+<button onclick="checkSubstring()">Check</button>
+
+<div id="result"></div>
+
+<script>
+  function checkSubstring() {
+    const mainText = document.getElementById('mainText').value.toLowerCase();
+    const searchTerm = document.getElementById('searchTerm').value.toLowerCase();
+    if (searchTerm.trim() === "") {
+      document.getElementById('result').textContent = "Please enter a word or phrase to check.";
+      return;
+    }
+    if (mainText.includes(searchTerm)) {
+      document.getElementById('result').textContent = `The post contains "${searchTerm}".`;
+    } else {
+      document.getElementById('result').textContent = `The post does NOT contain "${searchTerm}".`;
+    }
+  }
+</script>
+
+</body>
+</html>

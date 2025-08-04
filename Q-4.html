@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Palindrome Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef;
+      text-align: center;
+      padding: 50px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px;
+    }
+    #result {
+      font-size: 18px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Check if Username is a Palindrome</h2>
+
+  <input type="text" id="usernameInput" placeholder="Enter username" />
+  <button onclick="checkPalindrome()">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+    function checkPalindrome() {
+      const input = document.getElementById("usernameInput").value.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const reversed = input.split("").reverse().join("");
+      
+      if (input === "") {
+        document.getElementById("result").innerText = "Please enter a username.";
+      } else if (input === reversed) {
+        document.getElementById("result").innerText = "❌ Username is a palindrome. Please choose another.";
+      } else {
+        document.getElementById("result").innerText = "✅ Username is valid and not a palindrome.";
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Find Minimum Number</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e6f7ff;
+      text-align: center;
+      padding: 40px;
+    }
+    textarea {
+      width: 300px;
+      height: 80px;
+      font-size: 16px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      resize: none;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #007acc;
+      cursor: pointer;
+      background-color: #cceeff;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #005f99;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Find Minimum Expense</h2>
+  <p>Enter monthly expenses separated by commas (e.g., 500, 300, 450)</p>
+  <textarea id="expensesInput" placeholder="Enter expenses here..."></textarea>
+  <br />
+  <button onclick="findMin()">Find Minimum</button>
+
+  <div id="result"></div>
+
+  <script>
+    function findMin() {
+      const input = document.getElementById('expensesInput').value.trim();
+      const resultDiv = document.getElementById('result');
+
+      if (!input) {
+        resultDiv.textContent = 'Please enter some expenses.';
+        return;
+      }
+
+      let arr = input.split(',').map(item => item.trim());
+      arr = arr.filter(item => item !== '');
+
+      let expenses = arr.map(Number);
+
+      if (expenses.some(isNaN)) {
+        resultDiv.textContent = 'Please enter valid numbers only.';
+        return;
+      }
+
+      let minExpense = Math.min(...expenses);
+
+      resultDiv.textContent = `Minimum expense recorded: $${minExpense}`;
+    }
+  </script>
+
+</body>
+</html>

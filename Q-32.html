@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Message Preview</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px 0;
+      width: 100%;
+      font-size: 16px;
+    }
+    #preview {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Message Preview</h2>
+    <input type="text" id="message" placeholder="Enter full message">
+    <input type="number" id="length" placeholder="Number of characters to show">
+    <button onclick="showPreview()">Preview</button>
+    <div id="preview"></div>
+  </div>
+
+  <script>
+    function showPreview() {
+      const message = document.getElementById('message').value;
+      const length = parseInt(document.getElementById('length').value);
+      const preview = message.substring(0, length);
+      document.getElementById('preview').textContent = "Preview: " + preview;
+    }
+  </script>
+</body>
+</html>

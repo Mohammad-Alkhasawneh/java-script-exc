@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sum of Array Elements</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      text-align: center;
+      padding: 40px;
+    }
+    textarea {
+      width: 300px;
+      height: 80px;
+      font-size: 16px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      resize: none;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      cursor: pointer;
+      background-color: #d1e7dd;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #0f5132;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Calculate Total Price</h2>
+  <p>Enter item prices separated by commas (e.g., 10, 15.5, 20)</p>
+  <textarea id="inputPrices" placeholder="Enter prices here..."></textarea>
+  <br />
+  <button onclick="sumPrices()">Calculate Sum</button>
+
+  <div id="result"></div>
+
+  <script>
+    function sumPrices() {
+      const input = document.getElementById('inputPrices').value.trim();
+      const resultDiv = document.getElementById('result');
+
+      if (!input) {
+        resultDiv.textContent = 'Please enter some prices.';
+        return;
+      }
+
+      let arr = input.split(',').map(item => item.trim());
+      arr = arr.filter(item => item !== '');
+
+      let prices = arr.map(Number);
+
+      if (prices.some(isNaN)) {
+        resultDiv.textContent = 'Please enter valid numbers only.';
+        return;
+      }
+
+      let total = prices.reduce((acc, curr) => acc + curr, 0);
+
+      resultDiv.textContent = `Total Price: $${total.toFixed(2)}`;
+    }
+  </script>
+
+</body>
+</html>

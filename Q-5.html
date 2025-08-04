@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Top Sales Region</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f3f3ff;
+      padding: 40px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 8px;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Find the Largest Sales Number</h2>
+
+  <input type="number" id="region1" placeholder="Region 1 Sales" />
+  <input type="number" id="region2" placeholder="Region 2 Sales" />
+  <input type="number" id="region3" placeholder="Region 3 Sales" />
+  <br>
+  <button onclick="findLargest()">Find Top Region</button>
+
+  <div id="result"></div>
+
+  <script>
+    function findLargest() {
+      const r1 = parseFloat(document.getElementById("region1").value);
+      const r2 = parseFloat(document.getElementById("region2").value);
+      const r3 = parseFloat(document.getElementById("region3").value);
+
+      if (isNaN(r1) || isNaN(r2) || isNaN(r3)) {
+        document.getElementById("result").innerText = "Please enter all sales numbers.";
+        return;
+      }
+
+      const max = Math.max(r1, r2, r3);
+
+      document.getElementById("result").innerText =
+        `📈 The highest sales number is: ${max}`;
+    }
+  </script>
+
+</body>
+</html>

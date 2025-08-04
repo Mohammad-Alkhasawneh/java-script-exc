@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Remove Whitespace from String</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #e0f7fa;
+    border-radius: 10px;
+  }
+  h2 {
+    text-align: center;
+    color: #006064;
+  }
+  input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #4dd0e1;
+  }
+  button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    background-color: #006064;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #004d40;
+  }
+  #result {
+    margin-top: 20px;
+    font-size: 18px;
+    text-align: center;
+    color: #004d40;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h2>Remove Whitespace from String</h2>
+<input type="text" id="inputText" placeholder="Enter your name with spaces" />
+<button onclick="removeWhitespace()">Trim Spaces</button>
+
+<div id="result"></div>
+
+<script>
+  function removeWhitespace() {
+    const text = document.getElementById('inputText').value;
+    const trimmed = text.trim();
+    document.getElementById('result').textContent = `Trimmed result: "${trimmed}"`;
+  }
+</script>
+
+</body>
+</html>

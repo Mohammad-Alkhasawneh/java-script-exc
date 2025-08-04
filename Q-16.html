@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Find Maximum Number</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff9e6;
+      text-align: center;
+      padding: 40px;
+    }
+    textarea {
+      width: 300px;
+      height: 80px;
+      font-size: 16px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      resize: none;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #666;
+      cursor: pointer;
+      background-color: #fff3cd;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #856404;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Find Maximum Steps</h2>
+  <p>Enter daily steps separated by commas (e.g., 1000, 5000, 3000)</p>
+  <textarea id="stepsInput" placeholder="Enter steps here..."></textarea>
+  <br />
+  <button onclick="findMax()">Find Maximum</button>
+
+  <div id="result"></div>
+
+  <script>
+    function findMax() {
+      const input = document.getElementById('stepsInput').value.trim();
+      const resultDiv = document.getElementById('result');
+
+      if (!input) {
+        resultDiv.textContent = 'Please enter some step counts.';
+        return;
+      }
+
+      let arr = input.split(',').map(item => item.trim());
+      arr = arr.filter(item => item !== '');
+
+      let steps = arr.map(Number);
+
+      if (steps.some(isNaN)) {
+        resultDiv.textContent = 'Please enter valid numbers only.';
+        return;
+      }
+
+      let maxSteps = Math.max(...steps);
+
+      resultDiv.textContent = `Maximum steps recorded: ${maxSteps}`;
+    }
+  </script>
+
+</body>
+</html>

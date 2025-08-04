@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Check if String Starts With Substring</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #e8f0fe;
+    border-radius: 10px;
+  }
+  h2 {
+    text-align: center;
+    color: #1967d2;
+  }
+  input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #a1c2fa;
+    margin-bottom: 15px;
+  }
+  button {
+    width: 100%;
+    padding: 12px;
+    background-color: #1967d2;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #0f4bbd;
+  }
+  #result {
+    margin-top: 20px;
+    font-size: 18px;
+    text-align: center;
+    font-weight: bold;
+    color: #1967d2;
+  }
+</style>
+</head>
+<body>
+
+<h2>Check if String Starts With Substring</h2>
+<input type="text" id="emailInput" placeholder="Enter email address" />
+<input type="text" id="startStr" placeholder="Enter starting substring (e.g. user@)" />
+<button onclick="checkStart()">Check</button>
+
+<div id="result"></div>
+
+<script>
+  function checkStart() {
+    const email = document.getElementById('emailInput').value;
+    const startStr = document.getElementById('startStr').value;
+
+    if (email.startsWith(startStr)) {
+      document.getElementById('result').textContent = `The email starts with "${startStr}"`;
+    } else {
+      document.getElementById('result').textContent = `The email does NOT start with "${startStr}"`;
+    }
+  }
+</script>
+
+</body>
+</html>

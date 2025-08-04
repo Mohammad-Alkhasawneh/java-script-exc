@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Comparison</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+      background-color: #f5f5f5;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 20px;
+    }
+
+    .product {
+      background-color: white;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      padding: 20px;
+      width: 200px;
+      transition: all 0.3s ease;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      background-color: #007BFF;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>Compare Products</h1>
+
+  <div class="container" id="comparison">
+    <div class="product" id="product1">
+      <h3>Product A</h3>
+      <p>Price: $99</p>
+      <p>Rating: ⭐⭐⭐⭐☆</p>
+    </div>
+
+    <div class="product" id="product2">
+      <h3>Product B</h3>
+      <p>Price: $79</p>
+      <p>Rating: ⭐⭐⭐☆☆</p>
+    </div>
+  </div>
+
+  <button id="swapBtn">Swap</button>
+
+  <script>
+    document.getElementById("swapBtn").addEventListener("click", function () {
+      const parent = document.getElementById("comparison");
+      const p1 = document.getElementById("product1");
+      const p2 = document.getElementById("product2");
+
+      parent.insertBefore(p2, p1);
+      
+      p1.id = "product2";
+      p2.id = "product1";
+    });
+  </script>
+
+</body>
+</html>

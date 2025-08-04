@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GCD Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0fff0;
+      text-align: center;
+      padding: 40px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px;
+      width: 180px;
+      border-radius: 6px;
+      border: 1px solid #8fbc8f;
+    }
+    #result {
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #336633;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Greatest Common Divisor (GCD) Calculator</h2>
+
+  <input type="number" id="num1" placeholder="Enter first number" />
+  <input type="number" id="num2" placeholder="Enter second number" />
+  <br />
+  <button onclick="calculateGCD()">Calculate GCD</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateGCD() {
+      let a = parseInt(document.getElementById('num1').value);
+      let b = parseInt(document.getElementById('num2').value);
+      let resultDiv = document.getElementById('result');
+
+      if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) {
+        resultDiv.textContent = "Please enter two positive integers.";
+        return;
+      }
+
+      while (b !== 0) {
+        let temp = b;
+        b = a % b;
+        a = temp;
+      }
+
+      resultDiv.textContent = `GCD is: ${a}`;
+    }
+  </script>
+
+</body>
+</html>

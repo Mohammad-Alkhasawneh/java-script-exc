@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Check Product in Inventory</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0fff5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #27ae60;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Inventory Checker</h2>
+  <input type="number" id="productId" placeholder="Enter Product ID">
+  <button onclick="checkProduct()">Check</button>
+  <div id="result"></div>
+</div>
+
+<script>
+  const inventory = [101, 202, 303, 404, 505]; 
+
+  function checkProduct() {
+    const inputId = parseInt(document.getElementById('productId').value);
+    const exists = inventory.includes(inputId);
+
+    const result = document.getElementById('result');
+    if (exists) {
+      result.textContent = `✅ Product ID ${inputId} exists in inventory.`;
+      result.style.color = "#27ae60";
+    } else {
+      result.textContent = `❌ Product ID ${inputId} not found.`;
+      result.style.color = "#e74c3c";
+    }
+  }
+</script>
+
+</body>
+</html>

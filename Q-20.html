@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Find Index in Array</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f3f3;
+      padding: 20px;
+      text-align: center;
+    }
+    input, button {
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Find Index of Song in Playlist</h2>
+
+  <input type="text" id="searchInput" placeholder="Enter song name">
+  <br>
+  <button onclick="findSongIndex()">Find Index</button>
+
+  <div id="result"></div>
+
+  <script>
+    const playlist = ["Despacito", "Shape of You", "Blinding Lights", "Candy Shop", "Peaches"];
+
+    function findSongIndex() {
+      const input = document.getElementById("searchInput").value.trim();
+      const index = playlist.indexOf(input);
+
+      const resultDiv = document.getElementById("result");
+      if (index !== -1) {
+        resultDiv.textContent = `"${input}" found at index ${index}`;
+        resultDiv.style.color = "green";
+      } else {
+        resultDiv.textContent = `"${input}" not found in playlist`;
+        resultDiv.style.color = "red";
+      }
+    }
+  </script>
+
+</body>
+</html>

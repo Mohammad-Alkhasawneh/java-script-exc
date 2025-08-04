@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Remove Duplicates from Array</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      text-align: center;
+      padding: 40px;
+    }
+    textarea {
+      width: 300px;
+      height: 80px;
+      font-size: 16px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      resize: none;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      cursor: pointer;
+      background-color: #e0e0e0;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Remove Duplicates from Array </h2>
+  <p>Enter numbers separated by commas (e.g., 1,2,3,2,1)</p>
+  <textarea id="inputArray" placeholder="Enter numbers here..."></textarea>
+  <br />
+  <button onclick="removeDuplicates()">Remove Duplicates</button>
+
+  <div id="result"></div>
+
+  <script>
+    function removeDuplicates() {
+      const input = document.getElementById('inputArray').value.trim();
+      const resultDiv = document.getElementById('result');
+
+      if (!input) {
+        resultDiv.textContent = 'Please enter some numbers.';
+        return;
+      }
+
+      let arr = input.split(',').map(item => item.trim());
+
+      
+      arr = arr.filter(item => item !== '');
+
+      let numArr = arr.map(Number);
+
+      const uniqueArr = [...new Set(numArr)];
+
+      resultDiv.textContent = `Array without duplicates: [${uniqueArr.join(', ')}]`;
+    }
+  </script>
+
+</body>
+</html>

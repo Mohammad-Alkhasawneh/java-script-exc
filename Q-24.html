@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Find Length of String</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fefefe;
+    border-radius: 10px;
+  }
+  h2 {
+    text-align: center;
+    color: #444;
+  }
+  textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    resize: vertical;
+  }
+  button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    background-color: #6f42c1;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #5a379f;
+  }
+  #result {
+    margin-top: 20px;
+    font-size: 18px;
+    text-align: center;
+    color: #333;
+  }
+</style>
+</head>
+<body>
+
+<h2>Find Length of a String</h2>
+<textarea id="inputText" rows="4" placeholder="Enter your bio here..."></textarea>
+<button onclick="findLength()">Get Length</button>
+
+<div id="result"></div>
+
+<script>
+  function findLength() {
+    const text = document.getElementById('inputText').value;
+    const length = text.length;
+    document.getElementById('result').textContent = `Length: ${length} characters`;
+  }
+</script>
+
+</body>
+</html>

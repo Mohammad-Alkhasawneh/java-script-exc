@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Get Character at Index</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fff3e0;
+    border-radius: 10px;
+  }
+  h2 {
+    text-align: center;
+    color: #e65100;
+  }
+  input, textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ffb74d;
+    margin-bottom: 15px;
+  }
+  button {
+    width: 100%;
+    padding: 12px;
+    background-color: #e65100;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #bf360c;
+  }
+  #result {
+    margin-top: 20px;
+    font-size: 20px;
+    text-align: center;
+    color: #e65100;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h2>Get Character at Specific Index</h2>
+<textarea id="inputText" rows="3" placeholder="Enter your text here..."></textarea>
+<input type="number" id="indexInput" placeholder="Enter index (starting from 0)" />
+<button onclick="getCharacterAtIndex()">Get Character</button>
+
+<div id="result"></div>
+
+<script>
+  function getCharacterAtIndex() {
+    const text = document.getElementById('inputText').value;
+    const index = parseInt(document.getElementById('indexInput').value, 10);
+    const resultDiv = document.getElementById('result');
+
+    if (isNaN(index) || index < 0 || index >= text.length) {
+      resultDiv.textContent = 'Please enter a valid index within the text length.';
+      return;
+    }
+
+    const char = text.charAt(index);
+    resultDiv.textContent = `Character at index ${index} is: "${char}"`;
+  }
+</script>
+
+</body>
+</html>

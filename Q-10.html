@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Factorial Calculator (Loop)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background: #fafafa;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 12px;
+      border-radius: 6px;
+      border: 1px solid #aaa;
+      width: 200px;
+    }
+    #result {
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Factorial Calculator</h2>
+
+  <input type="number" id="numInput" placeholder="Enter a non-negative integer" min="0" />
+  <br />
+  <button onclick="calculateFactorial()">Calculate Factorial</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateFactorial() {
+      let n = parseInt(document.getElementById('numInput').value);
+      let resultDiv = document.getElementById('result');
+
+      if (isNaN(n) || n < 0) {
+        resultDiv.textContent = "Please enter a non-negative integer.";
+        return;
+      }
+
+      let factorial = 1;
+      for (let i = 2; i <= n; i++) {
+        factorial *= i;
+      }
+
+      resultDiv.textContent = `${n}! = ${factorial}`;
+    }
+  </script>
+
+</body>
+</html>

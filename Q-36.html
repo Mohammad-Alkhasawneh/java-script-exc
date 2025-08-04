@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Convert String to Number</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef9f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 20px 25px;
+      border-radius: 8px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      width: 320px;
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    #result {
+      margin-top: 12px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Convert String to Number</h2>
+  <input type="text" id="amountInput" placeholder="Enter amount as string" />
+  <button onclick="convertStringToNumber()">Convert</button>
+  <div id="result"></div>
+</div>
+
+<script>
+  function convertStringToNumber() {
+    const amountStr = document.getElementById('amountInput').value;
+    const amountNum = Number(amountStr);  
+
+    if (isNaN(amountNum)) {
+      document.getElementById('result').textContent = "Invalid number entered!";
+    } else {
+      document.getElementById('result').textContent = `Converted number: ${amountNum}`;
+    }
+  }
+</script>
+
+</body>
+</html>

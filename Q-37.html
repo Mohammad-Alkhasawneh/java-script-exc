@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Current Date and Time</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 6px;
+      border: none;
+      background-color: #4a90e2;
+      color: white;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    #datetime {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 20px;
+      color: #333;
+      font-family: 'Courier New', Courier, monospace;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Get Current Date and Time</h2>
+  <button onclick="showDateTime()">Show Now</button>
+  <div id="datetime"></div>
+</div>
+
+<script>
+  function showDateTime() {
+    const now = new Date();
+    const formatted = now.toLocaleString();
+    document.getElementById('datetime').textContent = formatted;
+  }
+</script>
+
+</body>
+</html>

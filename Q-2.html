@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ticket Section Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      margin: auto;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      width: 80%;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Check Ticket Section</h2>
+    <input type="number" id="ticketInput" placeholder="Enter ticket number" />
+    <br>
+    <button onclick="checkSection()">Check</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function checkSection() {
+      const ticketNumber = parseInt(document.getElementById("ticketInput").value);
+      const resultDiv = document.getElementById("result");
+
+      if (isNaN(ticketNumber)) {
+        resultDiv.textContent = "Please enter a valid number.";
+        return;
+      }
+
+      if (ticketNumber % 2 === 0) {
+        resultDiv.textContent = `Ticket ${ticketNumber} is Even → Assigned to Section A`;
+      } else {
+        resultDiv.textContent = `Ticket ${ticketNumber} is Odd → Assigned to Section B`;
+      }
+    }
+  </script>
+
+</body>
+</html>

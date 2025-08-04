@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LCM Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e6f2ff;
+      text-align: center;
+      padding: 40px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 12px;
+      border-radius: 6px;
+      border: 1px solid #3399ff;
+      width: 180px;
+    }
+    #result {
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #0066cc;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Least Common Multiple (LCM) Calculator</h2>
+
+  <input type="number" id="num1" placeholder="Enter first number" />
+  <input type="number" id="num2" placeholder="Enter second number" />
+  <br />
+  <button onclick="calculateLCM()">Calculate LCM</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateLCM() {
+      let a = parseInt(document.getElementById('num1').value);
+      let b = parseInt(document.getElementById('num2').value);
+      let resultDiv = document.getElementById('result');
+
+      if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) {
+        resultDiv.textContent = "Please enter two positive integers.";
+        return;
+      }
+
+      function gcd(x, y) {
+        while (y !== 0) {
+          let temp = y;
+          y = x % y;
+          x = temp;
+        }
+        return x;
+      }
+
+      const lcm = (a * b) / gcd(a, b);
+
+      resultDiv.textContent = `LCM is: ${lcm}`;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sum of Digits Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background-color: #fff5e6;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Sum of Digits Calculator</h2>
+  <input type="number" id="numberInput" placeholder="Enter purchase ID" />
+  <br />
+  <button onclick="sumDigits()">Calculate Sum</button>
+
+  <div id="result"></div>
+
+  <script>
+    function sumDigits() {
+      const numStr = document.getElementById('numberInput').value.trim();
+      const resultDiv = document.getElementById('result');
+
+      if (numStr === '') {
+        resultDiv.textContent = 'Please enter a number.';
+        return;
+      }
+
+      let sum = 0;
+      for (let char of numStr) {
+        sum += parseInt(char);
+      }
+
+      resultDiv.textContent = `Sum of digits: ${sum}`;
+    }
+  </script>
+
+</body>
+</html>

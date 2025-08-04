@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Find Common Elements Between Two Arrays</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff8e6;
+      text-align: center;
+      padding: 40px;
+    }
+    textarea {
+      width: 300px;
+      height: 60px;
+      font-size: 16px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      resize: none;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #999;
+      cursor: pointer;
+      background-color: #ffe6b3;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #cc8400;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Find Common Movies</h2>
+  <p>Enter two movie lists separated by commas</p>
+  <textarea id="list1" placeholder="Enter first movie list"></textarea>
+  <br />
+  <textarea id="list2" placeholder="Enter second movie list"></textarea>
+  <br />
+  <button onclick="findCommon()">Find Common Movies</button>
+
+  <div id="result"></div>
+
+  <script>
+    function findCommon() {
+      const list1Input = document.getElementById('list1').value.trim();
+      const list2Input = document.getElementById('list2').value.trim();
+      const resultDiv = document.getElementById('result');
+
+      if (!list1Input || !list2Input) {
+        resultDiv.textContent = 'Please enter both movie lists.';
+        return;
+      }
+
+      const arr1 = list1Input.split(',').map(item => item.trim().toLowerCase());
+      const arr2 = list2Input.split(',').map(item => item.trim().toLowerCase());
+
+      const set2 = new Set(arr2);
+
+      const common = arr1.filter(movie => set2.has(movie));
+
+      if (common.length === 0) {
+        resultDiv.textContent = 'No common movies found.';
+      } else {
+        const uniqueCommon = [...new Set(common)];
+        resultDiv.textContent = `Common movies: ${uniqueCommon.join(', ')}`;
+      }
+    }
+  </script>
+
+</body>
+</html>

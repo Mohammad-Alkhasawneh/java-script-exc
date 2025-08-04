@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Convert String to Uppercase</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fff3cd;
+    border-radius: 10px;
+  }
+  h2 {
+    text-align: center;
+    color: #856404;
+  }
+  input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ffeeba;
+  }
+  button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    background-color: #856404;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #704e03;
+  }
+  #result {
+    margin-top: 20px;
+    font-size: 20px;
+    text-align: center;
+    color: #856404;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h2>Convert String to Uppercase</h2>
+<input type="text" id="inputText" placeholder="Enter title here..." />
+<button onclick="toUpperCase()">Convert</button>
+
+<div id="result"></div>
+
+<script>
+  function toUpperCase() {
+    const text = document.getElementById('inputText').value;
+    const upperText = text.toUpperCase();
+    document.getElementById('result').textContent = upperText;
+  }
+</script>
+
+</body>
+</html>

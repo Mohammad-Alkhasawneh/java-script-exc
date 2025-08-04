@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Workout Permutation Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e6f2ff;
+      text-align: center;
+      padding-top: 60px;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      width: 320px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      width: 80%;
+      margin-bottom: 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Workout Routine Calculator</h2>
+    <p>Enter number of exercises:</p>
+    <input type="number" id="exerciseInput" placeholder="e.g. 5" min="0" />
+    <br>
+    <button onclick="calculateFactorial()">Calculate</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calculateFactorial() {
+      const num = parseInt(document.getElementById("exerciseInput").value);
+      const resultDiv = document.getElementById("result");
+
+      if (isNaN(num) || num < 0) {
+        resultDiv.textContent = "Please enter a non-negative number.";
+        return;
+      }
+
+      let factorial = 1;
+      for (let i = 2; i <= num; i++) {
+        factorial *= i;
+      }
+
+      resultDiv.textContent = `You can create ${factorial} different workout sequences!`;
+    }
+  </script>
+
+</body>
+</html>

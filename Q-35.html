@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Convert Number to String</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f3f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 320px;
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 12px 0;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Number to String Converter</h2>
+  <input type="number" id="ageInput" placeholder="Enter your age" />
+  <button onclick="convertNumberToString()">Convert</button>
+  <div id="result"></div>
+</div>
+
+<script>
+  function convertNumberToString() {
+    const ageNumber = document.getElementById('ageInput').value;
+    const ageString = ageNumber.toString();
+    document.getElementById('result').textContent = `Your age as a string is: "${ageString}"`;
+  }
+</script>
+
+</body>
+</html>
